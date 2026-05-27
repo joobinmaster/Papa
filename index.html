@@ -35,7 +35,7 @@
   --pad-x:clamp(20px, 4vw, 40px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; overflow-x:clip}
 body{
   margin:0;
   font-family:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -45,6 +45,7 @@ body{
   background:var(--white);
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
+  overflow-x:clip;
 }
 img{max-width:100%; display:block}
 a{color:inherit; text-decoration:none}
@@ -193,7 +194,10 @@ p{margin:0; text-wrap:pretty}
 .hero h1 .accent{color:var(--green)}
 .hero .lede{margin-bottom:28px}
 .hero-ctas{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px}
-.hero-ctas .btn{min-width:0}
+.hero-ctas .btn{min-width:0; max-width:100%}
+@media (max-width:480px){
+  .hero-ctas .btn{width:100%; padding:0 14px; font-size:15px}
+}
 
 .trust-row{
   display:grid; grid-template-columns:repeat(2,1fr); gap:18px 22px;
@@ -542,10 +546,15 @@ p{margin:0; text-wrap:pretty}
   backdrop-filter:saturate(140%) blur(10px);
   -webkit-backdrop-filter:saturate(140%) blur(10px);
   border-top:1px solid var(--line);
-  padding:10px var(--pad-x) calc(10px + env(safe-area-inset-bottom));
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
   display:grid; grid-template-columns:1fr 1fr; gap:8px;
 }
-.mobile-bar .btn{height:50px; font-size:15px; padding:0 14px}
+.mobile-bar .btn{
+  height:50px; font-size:14.5px; padding:0 10px; gap:8px;
+  min-width:0; width:100%;
+  border-radius:10px;
+}
+.mobile-bar .btn svg{width:18px; height:18px; flex:0 0 18px}
 @media (min-width:760px){.mobile-bar{display:none}}
 
 /* small helpers */
